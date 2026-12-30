@@ -170,8 +170,8 @@
     const tip = [compass.x + Math.cos(a) * long, compass.y + Math.sin(a) * long];
     const l = [compass.x + Math.cos(a - 0.35) * 9, compass.y + Math.sin(a - 0.35) * 9];
     const r = [compass.x + Math.cos(a + 0.35) * 9, compass.y + Math.sin(a + 0.35) * 9];
-    el("path", { d: `M${l[0]},${l[1]} L${tip[0]},${tip[1]} L${compass.x},${compass.y} Z`, fill: "#3a2e22", "stroke-width": 0.6 }, comp);
-    el("path", { d: `M${r[0]},${r[1]} L${tip[0]},${tip[1]} L${compass.x},${compass.y} Z`, fill: "#e8ddc5", "stroke-width": 0.6 }, comp);
+    el("path", { d: `M${l[0]},${l[1]} L${tip[0]},${tip[1]} L${compass.x},${compass.y} Z`, fill: "#221f1b", "stroke-width": 0.6 }, comp);
+    el("path", { d: `M${r[0]},${r[1]} L${tip[0]},${tip[1]} L${compass.x},${compass.y} Z`, fill: "#fcfaf5", "stroke-width": 0.6 }, comp);
   }
   const north = el("text", { x: compass.x, y: compass.y - compass.r - 8, "text-anchor": "middle" }, comp);
   north.textContent = "N";

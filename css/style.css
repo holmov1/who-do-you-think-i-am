@@ -1,47 +1,55 @@
 /* Who Do You Think I Am? — essay site for the BSD preprint.
-   Palette A: a dark gallery wall in the tones of Las Meninas.
-   The map is a light "plate" hung on that wall. */
+   Light manuscript & fine-press palette matching holmov1.github.io:
+   warm rag paper, iron-gall ink, rubrication vermilion, and lapis blue. */
 
 :root {
-  --wall: #1c1915;          /* umber-black of the painting's back room */
-  --wall-2: #24201b;        /* slightly lifted wall, for notes */
-  --ink-light: #e9e0cd;     /* lead white */
-  --ink-muted: #a89c86;     /* warm grey */
-  --ink-faint: #6d6455;
-  --gilt: #b8924a;          /* frame gold */
-  --accent: #a8382c;        /* the red cross on Velázquez's chest */
-  --rule: rgba(233, 224, 205, 0.14);
+  --wall: #f7f3ea;          /* warm rag paper */
+  --wall-2: #fcfaf5;        /* elevated card paper */
+  --ink-light: #221f1b;     /* iron-gall charcoal ink */
+  --ink-muted: #5a5349;     /* muted sepia ink */
+  --ink-faint: #8a8174;     /* faint marginal ink */
+  --gilt: #9c3024;          /* medieval rubrication vermilion */
+  --accent: #9c3024;        /* medieval rubrication vermilion */
+  --chart-2: #264b77;       /* secondary series color, bar charts only */
+  --rule: rgba(34, 31, 27, 0.12);
+  --rule-strong: rgba(34, 31, 27, 0.22);
 
-  --paper: #e8ddc5;         /* map plate */
-  --paper-ink: #3a2e22;     /* sepia engraving ink */
-  --paper-wash: #d8c8a4;    /* ochre wash for a highlighted province */
-  --sea-line: rgba(58, 46, 34, 0.22);
+  --paper: #fcfaf5;         /* crisp elevated engraving plate */
+  --paper-ink: #221f1b;     /* iron-gall charcoal ink */
+  --paper-wash: #f4ebe7;    /* subtle warm rubric tint for highlighted islands & models */
+  --sea-line: rgba(34, 31, 27, 0.14);
 
-  /* Three text styles only: titles (Cormorant), text (Caslon), labels
-     (Caslon capitals, spaced). */
   --serif-display: "Cormorant Garamond", Georgia, serif;
-  --serif-text: "Libre Caslon Text", Georgia, serif;
+  --serif-text: "Newsreader", Georgia, serif;
 
-  --measure: 44rem;
+  --measure: 45rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--wall); }
 
 body {
   background: var(--wall);
+  background-image: radial-gradient(
+    ellipse 90% 30% at 50% 0%,
+    rgba(255, 253, 248, 0.85) 0%,
+    rgba(247, 243, 234, 0) 70%
+  );
+  border-top: 2px solid var(--accent);
   color: var(--ink-light);
   font-family: var(--serif-text);
-  font-size: 1.06rem;
+  font-size: 1.18rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
 }
 
-a { color: inherit; text-decoration-color: var(--gilt); text-underline-offset: 0.18em; }
-a:hover { color: #fff; }
+a { color: var(--accent); text-decoration-color: rgba(156, 48, 36, 0.35); text-underline-offset: 0.18em; }
+a:hover { color: var(--ink-light); text-decoration-color: var(--ink-light); }
 em { font-style: italic; }
+::selection { background: rgba(156, 48, 36, 0.15); color: var(--ink-light); }
 
 .kicker {
   font-variant-caps: all-small-caps;
@@ -102,8 +110,8 @@ em { font-style: italic; }
 .prose p, .note p, .end-matter p { text-wrap: pretty; }
 
 /* Link to the author's page, top right of the title page. */
-.author-link { position: absolute; top: 2rem; right: 2rem; text-decoration: none; border-bottom: 1px solid var(--gilt); padding-bottom: 3px; }
-.author-link:hover { color: var(--ink-light); border-color: var(--ink-light); }
+.author-link { position: absolute; top: 2rem; right: 2rem; text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 3px; }
+.author-link:hover { color: var(--accent); border-color: var(--accent); }
 
 /* "Based on: Preprint · Code", under the subtitle, in the label style. */
 .title-links {
@@ -112,7 +120,7 @@ em { font-style: italic; }
   align-items: baseline;
   gap: 1.6rem;
 }
-.title-links a { color: var(--gilt); text-decoration: none; border-bottom: 1px solid var(--gilt); padding-bottom: 3px; }
+.title-links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(156, 48, 36, 0.4); padding-bottom: 3px; }
 .title-links a:hover { color: var(--ink-light); border-color: var(--ink-light); }
 
 /* Outline between the title page and the introduction: one wrapped row of labels. */
@@ -139,8 +147,8 @@ em { font-style: italic; }
 }
 @media (max-width: 860px) { .outline-list { grid-template-columns: repeat(2, auto); gap: 0.9rem 1.4rem; } }
 .outline-num { color: var(--ink-muted); margin-right: 0.3em; }
-.outline a { text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
-.outline a:hover { color: var(--ink-light); border-color: var(--ink-light); }
+.outline a { color: var(--ink-light); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.outline a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ─── Chapter opening ──────────────────────────────── */
 
@@ -200,20 +208,21 @@ em { font-style: italic; }
   padding: 1vh 2rem 1.5vh;
 }
 
-/* The plate: map on paper inside a thin gilt frame. Its width follows the
-   height budget (58vh at the map's 1500:680 ratio) but never exceeds the screen. */
+/* The plate: map on paper inside a bookplate double hairline frame. */
 .plate {
   position: relative;
   width: min(100%, calc(58vh * 1500 / 680 + 22px));
   margin: 0 auto;
-  border: 1px solid var(--gilt);
+  background: var(--wall-2);
+  border: 1px solid var(--rule-strong);
   padding: 10px;
+  box-shadow: 0 4px 18px rgba(34, 31, 27, 0.06);
 }
 .plate::before {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(184, 146, 74, 0.35);
+  border: 1px solid var(--rule);
   pointer-events: none;
 }
 
@@ -233,10 +242,10 @@ em { font-style: italic; }
   gap: 2rem;
   align-items: start;
   background: var(--wall-2);
-  border: 1px solid rgba(184, 146, 74, 0.45);
-  border-top: 2px solid var(--gilt);
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--accent);
   padding: 1.1rem 1.8rem 1.1rem;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 28px rgba(34, 31, 27, 0.08);
 }
 
 .note-index {
@@ -286,7 +295,7 @@ em { font-style: italic; }
   font-size: 1.15rem;
   margin-bottom: 0.45rem;
 }
-.note p { font-size: 1.06rem; line-height: 1.65; color: #f1ead9; }
+.note p { font-size: 1.08rem; line-height: 1.65; color: var(--ink-light); }
 
 .triggers {
   position: relative;
@@ -300,9 +309,9 @@ em { font-style: italic; }
 /* ─── Map internals (SVG) ──────────────────────────── */
 
 .map .sea-lines path { stroke: var(--sea-line); fill: none; stroke-width: 0.8; }
-.map .rhumb line { stroke: rgba(58, 46, 34, 0.12); stroke-width: 0.6; }
+.map .rhumb line { stroke: rgba(34, 31, 27, 0.09); stroke-width: 0.6; }
 
-.map .coast { fill: #efe6d2; stroke: var(--paper-ink); stroke-width: 1.4; transition: fill 0.7s ease; }
+.map .coast { fill: #f7f3ea; stroke: var(--paper-ink); stroke-width: 1.4; transition: fill 0.7s ease; }
 .map .ripple { fill: none; stroke: var(--paper-ink); }
 
 .map .region-name {
@@ -403,13 +412,14 @@ em { font-style: italic; }
   position: absolute;
   z-index: 5;
   width: min(20rem, calc(100% - 2rem));
-  background: var(--wall);
+  background: var(--wall-2);
   color: var(--ink-light);
-  border: 1px solid var(--gilt);
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--accent);
   padding: 1rem 1.1rem 1.05rem;
   font-size: 0.98rem;
   line-height: 1.45;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(34, 31, 27, 0.14);
   opacity: 0;
   pointer-events: none;
   transform: translateY(6px);
@@ -465,15 +475,17 @@ em { font-style: italic; }
 
 .painting { margin: 0.4rem 0 0; }
 .painting-frame {
-  border: 1px solid var(--gilt);
+  background: var(--wall-2);
+  border: 1px solid var(--rule-strong);
   padding: 10px;
   position: relative;
+  box-shadow: 0 4px 16px rgba(34, 31, 27, 0.06);
 }
 .painting-frame::before {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(184, 146, 74, 0.35);
+  border: 1px solid var(--rule);
   pointer-events: none;
   z-index: 1;
 }
@@ -481,7 +493,7 @@ em { font-style: italic; }
   display: block;
   width: 100%;
   height: auto;
-  filter: sepia(0.3) contrast(1.05);   /* warm the print toward the map's paper */
+  filter: sepia(0.08) contrast(1.03);
 }
 
 .museum-label {
@@ -506,8 +518,8 @@ em { font-style: italic; }
   margin: 3rem auto 0;
   padding: 2rem 2.2rem 2.2rem;
   background: var(--wall-2);
-  border: 1px solid rgba(184, 146, 74, 0.45);
-  border-top: 2px solid var(--gilt);
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--accent);
 }
 
 .cue-cards {
@@ -547,7 +559,7 @@ em { font-style: italic; }
 .cue-key { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 1rem; color: var(--ink-light); }
 .cue-key::before { content: ""; width: 1.1rem; height: 0.7rem; display: inline-block; }
 .cue-key-cue::before { background: var(--accent); }
-.cue-key-belief::before { background: var(--gilt); }
+.cue-key-belief::before { background: var(--chart-2); }
 
 .cue-group {
   display: grid;
@@ -566,7 +578,7 @@ em { font-style: italic; }
 .cue-track {
   position: relative;
   height: 1.15rem;
-  background: rgba(233, 224, 205, 0.06);
+  background: rgba(34, 31, 27, 0.07);
 }
 .cue-bar {
   position: absolute;
@@ -574,7 +586,7 @@ em { font-style: italic; }
   width: 0;
 }
 .cue-row-cue .cue-bar { background: var(--accent); }
-.cue-row-belief .cue-bar { background: var(--gilt); }
+.cue-row-belief .cue-bar { background: var(--chart-2); }
 .cue-chance {
   position: absolute;
   top: -0.25rem; bottom: -0.25rem;
@@ -633,7 +645,7 @@ em { font-style: italic; }
 .plate-caption { margin-top: 0.8rem; color: var(--ink-muted); font-size: 0.95rem; line-height: 1.5; }
 .static-plate + .chapter-head.chapter-body { padding-top: 2rem; }
 .diagram .d-silhouette { fill: var(--paper-ink); }
-.diagram .d-silhouette .d-silhouette-cut { fill: #efe6d2; }
+.diagram .d-silhouette .d-silhouette-cut { fill: #f7f3ea; }
 .diagram .d-model-small { font-size: 22px; }
 .diagram .d-answer-place { fill: var(--paper-ink); font-size: 24px; }
 .diagram .d-answer-stay { fill: rgba(58, 46, 34, 0.75); font-size: 19px; }
@@ -668,7 +680,7 @@ em { font-style: italic; }
 .diagram[data-step="1"] .ghost { transform: none; }
 .diagram[data-step="1"] .ghost-arrows { opacity: 1; }
 
-.diagram .d-card { fill: #efe6d2; stroke: var(--paper-ink); stroke-width: 1.3; }
+.diagram .d-card { fill: #f7f3ea; stroke: var(--paper-ink); stroke-width: 1.3; }
 .diagram .d-card-inner { fill: none; stroke: var(--paper-ink); stroke-width: 0.5; }
 .diagram .d-heading { fill: var(--paper-ink); font-size: 15px; letter-spacing: 0.18em; }
 .diagram .d-group { fill: var(--accent); font-size: 14px; letter-spacing: 0.18em; }
@@ -677,8 +689,8 @@ em { font-style: italic; }
 .diagram .d-option { fill: var(--paper-ink); font-size: 17px; font-style: normal; }
 .diagram .d-note { fill: rgba(58, 46, 34, 0.75); font-size: 15px; font-style: normal; }
 
-.diagram .d-model { fill: var(--paper-wash); stroke: var(--paper-ink); stroke-width: 1.6; }
-.diagram .d-model-inner { fill: none; stroke: var(--paper-ink); stroke-width: 0.6; }
+.diagram .d-model { fill: var(--paper-wash); stroke: var(--accent); stroke-width: 1.6; }
+.diagram .d-model-inner { fill: none; stroke: rgba(156, 48, 36, 0.32); stroke-width: 0.6; }
 .diagram .d-model-name { fill: var(--paper-ink); font-family: var(--serif-display); font-size: 27px; font-weight: 500; letter-spacing: 0.04em; }
 .diagram .d-model-role { fill: var(--paper-ink); font-size: 15px; font-style: normal; }
 .diagram .d-frozen { fill: rgba(58, 46, 34, 0.6); font-size: 13px; letter-spacing: 0.18em; }
@@ -812,8 +824,8 @@ em { font-style: italic; }
 .refusal-chart svg { display: block; width: 100%; height: auto; font-family: var(--serif-text); }
 .refusal-chart figcaption { margin-top: 0.8rem; color: var(--ink-muted); font-size: 0.9rem; line-height: 1.5; }
 
-.refusal-chart .c-grid { stroke: rgba(233, 224, 205, 0.08); }
-.refusal-chart .c-axis { stroke: rgba(233, 224, 205, 0.45); }
+.refusal-chart .c-grid { stroke: rgba(34, 31, 27, 0.08); }
+.refusal-chart .c-axis { stroke: rgba(34, 31, 27, 0.4); }
 /* Chart text: the panel text style, and muted for ticks and secondary lines. */
 .refusal-chart :is(.c-tick, .c-label) { fill: var(--ink-muted); font-size: 17px; font-style: normal; }
 .refusal-chart .c-threshold { stroke: var(--ink-muted); stroke-dasharray: 5 5; }
@@ -840,7 +852,7 @@ em { font-style: italic; }
   color: var(--gilt);
   margin-bottom: 0.25rem;
 }
-.refusal-example .rx-steered .rx-role { color: #d0574a; }
+.refusal-example .rx-steered .rx-role { color: var(--accent); }
 .refusal-example .rx-list { display: block; margin-top: 0.25rem; }
 .redacted { color: var(--ink-light); background: var(--ink-light); letter-spacing: -0.12em; user-select: none; word-break: break-all; }
 .refusal-charts > * { min-width: 0; }
@@ -848,9 +860,9 @@ em { font-style: italic; }
 
 /* A body passage under a chapter head: same column, less space above. */
 .chapter-head.chapter-body { padding-top: 0; }
-.refusal-chart .c-bar-base { fill: rgba(233, 224, 205, 0.55); }
+.refusal-chart .c-bar-base { fill: rgba(34, 31, 27, 0.28); }
 .refusal-chart .c-bar-intent { fill: var(--accent); }
-.refusal-chart .c-bar-other { fill: var(--gilt); }
+.refusal-chart .c-bar-other { fill: var(--chart-2); }
 .refusal-chart .c-value { fill: var(--ink-light); font-family: var(--serif-text); font-size: 17px; paint-order: stroke; stroke: var(--wall-2); stroke-width: 7px; stroke-linejoin: round; }
 
 /* ─── Geometry: three models, one plate ────────────── */
@@ -923,8 +935,9 @@ footer {
   letter-spacing: 0.18em;
   color: var(--gilt);
 }
+.outline a { color: var(--ink-light); }
 .cue-group-label { color: var(--ink-light); }
-.refusal-example .rx-steered .rx-role { color: #d0574a; }
+.refusal-example .rx-steered .rx-role { color: var(--accent); }
 
 /* ─── Narrow screens: same stage, the map fills the width ── */
 
